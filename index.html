@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Missão: Inteligência Artificial no Cotidiano</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            border-bottom: 2px solid #5c6bc0;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        h1 {
+            color: #5c6bc0;
+        }
+        .missao-card {
+            background-color: #ffffff;
+            border-left: 5px solid #5c6bc0;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .missao-card h3 {
+            margin-top: 0;
+            color: #3f51b5;
+        }
+        .status {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+        .concluida {
+            background-color: #c8e6c9;
+            color: #256029;
+        }
+        .em-andamento {
+            background-color: #ffe082;
+            color: #b78103;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Missão: IA no Dia a Dia</h1>
+        <p>Reflexões e objetivos sobre o uso consciente e produtivo da Inteligência Artificial.</p>
+    </header>
+
+    <main id="conteiner-missoes">
+        </main>
+
+    <script>
+        // 1. Criando a lista de objetos (Dados da Missão)
+        const listaMissoes = [
+            {
+                id: 1,
+                titulo: "Automação de Estudos",
+                descricao: "Utilizar IA para resumir textos complexos e criar flashcards, otimizando o tempo de aprendizado diário.",
+                status: "Concluída"
+            },
+            {
+                id: 2,
+                titulo: "Estímulo à Criatividade",
+                descricao: "Usar ferramentas generativas para brainstorming de ideias de projetos, sem copiar o resultado final, apenas como inspiração.",
+                status: "Em andamento"
+            },
+            {
+                id: 3,
+                titulo: "Pensamento Crítico",
+                descricao: "Verificar fontes e checar fatos de respostas dadas por IAs para evitar a propagação de alucinações ou dados falsos.",
+                status: "Em andamento"
+            },
+            {
+                id: 4,
+                titulo: "Programação Colaborativa",
+                descricao: "Adotar assistentes de código para debugar pequenos erros e aprender novas sintaxes de forma mais rápida.",
+                status: "Concluída"
+            }
+        ];
+
+        // 2. Funções para dividir problemas grandes em menores
+
+        // Função menor 1: Cria a tag de status com a classe correta
+        function criarTagStatus(status) {
+            const span = document.createElement('span');
+            span.textContent = status;
+            
+            if (status === "Concluída") {
+                span.className = "status concluida";
+            } else {
+                span.className = "status em-andamento";
+            }
+            
+            return span;
+        }
+
+        // Função menor 2: Cria a estrutura de um único card de missão
+        function criarCardMissao(missao) {
+            const card = document.createElement('div');
+            card.className = 'missao-card';
+
+            const titulo = document.createElement('h3');
+            titulo.textContent = `${missao.id}. ${missao.titulo}`;
+
+            const descricao = document.createElement('p');
+            descricao.textContent = missao.descricao;
+
+            const tagStatus = criarTagStatus(missao.status);
+
+            // Montando o card
+            card.appendChild(titulo);
+            card.appendChild(descricao);
+            card.appendChild(tagStatus);
+
+            return card;
+        }
+
+        // Função principal: Controla a renderização de toda a lista no DOM
+        function renderizarMissoes(missoes) {
+            const conteiner = document.getElementById('conteiner-missoes');
+            
+            // Limpa o contêiner antes de renderizar (boa prática)
+            conteiner.innerHTML = '';
+
+            // Aplica os métodos e insere cada elemento gerado
+            missoes.forEach(missao => {
+                const cardElemento = criarCardMissao(missao);
+                conteiner.appendChild(cardElemento);
+            });
+        }
+
+        // 3. Execução da função para manipular o DOM e exibir o resultado
+        renderizarMissoes(listaMissoes);
+    </script>
+</body>
+</html>
